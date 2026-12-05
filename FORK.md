@@ -94,3 +94,8 @@ Then schedule it:
 ## Attribution
 
 If you build on this, keep the upstream MIT notice and link back to **Thysrael/Horizon**. Issues caused by the fork's changes belong here, not upstream.
+
+## Housekeeping
+
+- Upstream GitHub Actions workflows are removed in this fork: the docs-deploy and daily-summary workflows assume the upstream repo's Pages setup and would either fail or push to the wrong place. Run the daily job locally (`run-daily.sh`) or wire your own CI.
+- The fork's history starts from a single snapshot commit so it stays cheap to clone; every upstream file is still byte-identical to `c139b50` except where the delta above says otherwise.
