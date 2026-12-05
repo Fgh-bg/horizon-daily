@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Template for a daily 07:00 run on macOS.
+  Do not load this file directly: run scripts/install-launchd.sh instead,
+  which replaces __HORIZON_DIR__ with your clone path and loads it.
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>top.horizon.daily</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/zsh</string>
+        <string>__HORIZON_DIR__/run-daily.sh</string>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>__HORIZON_DIR__</string>
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key>
+        <integer>7</integer>
+        <key>Minute</key>
+        <integer>0</integer>
+    </dict>
+    <key>RunAtLoad</key>
+    <false/>
+    <key>StandardOutPath</key>
+    <string>__HORIZON_DIR__/logs/launchd.out.log</string>
+    <key>StandardErrorPath</key>
+    <string>__HORIZON_DIR__/logs/launchd.err.log</string>
+    <key>ProcessType</key>
+    <string>Background</string>
+</dict>
+</plist>
