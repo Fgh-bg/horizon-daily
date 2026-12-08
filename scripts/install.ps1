@@ -69,7 +69,7 @@ if ($missing) {
 if ($env:OS -ne 'Windows_NT') {
     Write-Warn "当前系统不是 Windows（检测到 '$env:OS'）—— macOS / Linux 请改用 scripts/install.sh。"
     if (-not $Check) {
-        Write-Fail "已中止，避免在非 Windows 系统上误装。"
+        Write-Bad "已中止，避免在非 Windows 系统上误装。"
         exit 1
     }
 }
