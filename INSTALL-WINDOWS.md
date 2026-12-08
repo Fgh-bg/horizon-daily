@@ -56,14 +56,10 @@ EMAIL_PASSWORD=xxxxxxxxxxxxxxxx
 然后填收件人：
 
 ```powershell
-'["你的邮箱@qq.com"]' | Set-Content -Encoding utf8 data\subscribers.json
+[IO.File]::WriteAllText("$PWD\data\subscribers.json", '["你的邮箱@qq.com"]', (New-Object Text.UTF8Encoding($false)))
 ```
 
-> 注意：PowerShell 5.1 的 `Set-Content -Encoding utf8` 会带 BOM，Python 读 json 会报 `Unexpected UTF-8 BOM`。
-> 用上面的写法在 Win11 + PS 7 上没问题；如果你用 PS 5.1，改用：
-> ```powershell
-> [IO.File]::WriteAllText("$PWD\data\subscribers.json", '["你的邮箱@qq.com"]', (New-Object Text.UTF8Encoding($false)))
-> ```
+> 为什么写得这么绕：`Set-Content -Encoding utf8` 在 PowerShell 5.1 下会带 BOM，Python 读 json 直接报 `Unexpected UTF-8 BOM`。
 
 ## 定时任务
 
