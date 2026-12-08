@@ -73,3 +73,7 @@ docs/downloads/
 
 # macOS launchd job installed by scripts/install-launchd.sh
 launchd/*.plist
+
+# uv project-local dirs created by scripts/install.sh
+.uv-cache/
+.uv-python/
