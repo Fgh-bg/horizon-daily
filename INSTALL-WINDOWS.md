@@ -110,3 +110,31 @@ Remove-Item -Recurse -Force .venv, .uv-cache, .uv-python
 
 **状态说明**：这套 Windows 脚本是照着 macOS 版逐条对译的，逻辑一致，但**尚未在 Windows 真机上跑过**（作者只有 Mac）。
 用下来有问题请开 issue，把 `install.ps1 -Check` 的完整输出贴上来。
+
+---
+
+## Windows on ARM（Apple Silicon 上的 Parallels、Surface Pro X 等）
+
+**症状**：`uv sync` 报
+
+```
+error: Failed to build `brotli==1.2.0`
+error: Failed to build `aiohttp==3.13.3`
+error: Microsoft Visual C++ 14.0 or greater is required
+```
+
+**原因**：`brotli 1.2.0` 和 `aiohttp 3.13.3` 都没有 `win_arm64` 的预编译 wheel，只有 `win_amd64`。ARM64 的 Windows 上 uv 只能退化成源码编译，而源码编译需要 MSVC。
+
+**这不是脚本的问题**——普通 x86 Windows 电脑不会有这个报错。
+
+**两种解法**：
+
+1. **装 MSVC 编译工具**（约 2–3 GB，一次性）：
+
+   ```powershell
+   winget install --id Microsoft.VisualStudio.2022.BuildTools -e --override "--add Microsoft.VisualStudio.Workload.VCTools"
+   ```
+
+   装完关掉终端重开，再跑 `scripts\install.ps1`。
+
+2. **换一台 x86 的 Windows 机器**——最省事。

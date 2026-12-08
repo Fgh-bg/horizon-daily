@@ -59,6 +59,12 @@ if ($uvCmd) {
     $missing = $true
 }
 
+if ($env:PROCESSOR_ARCHITECTURE -eq 'ARM64') {
+    Write-Warn "检测到 Windows on ARM64：brotli / aiohttp 没有 ARM64 预编译 wheel，uv sync 会退化成源码编译。"
+    Write-Warn '  需要 MSVC 才能编译：winget install --id Microsoft.VisualStudio.2022.BuildTools -e --override "--add Microsoft.VisualStudio.Workload.VCTools"'
+    Write-Warn "  普通 x86 Windows 没有这个问题。"
+}
+
 if ($missing) {
     Write-Host ""
     Write-Bad "先把上面 FAIL 的项装好，再重新跑一次。"
