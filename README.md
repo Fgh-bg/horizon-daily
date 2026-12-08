@@ -30,6 +30,10 @@
 > **This is a fork of [Thysrael/Horizon](https://github.com/Thysrael/Horizon).**
 > Delta list: **[FORK.md](FORK.md)** (GitHub Trending source, prompt-cache warm-up, cheaper prompts, bilingual digest).
 > Run it every morning: **[README-DAILY.md](README-DAILY.md)** · [中文](README-DAILY.zh-CN.md).
+>
+> **🤖 Let an AI install it:** drop this repo to any coding agent and say "follow `INSTALL-FOR-AI.md`".
+> [`INSTALL-FOR-AI.md`](INSTALL-FOR-AI.md) is the full runbook for the model (including the 4 traps that will bite), [`AGENTS.md`](AGENTS.md) is the 30-second entry, [`scripts/install.sh`](scripts/install.sh) handles env checks and deps.
+
 
 
 [📖 Live Demo](https://thysrael.github.io/Horizon/) · [📋 Configuration Guide](https://thysrael.github.io/Horizon/configuration) · [💬 QQ Group](#community) · [简体中文](README_zh.md) · [日本語](README_ja.md)

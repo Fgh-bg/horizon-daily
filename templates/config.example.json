@@ -1,0 +1,164 @@
+{
+  "ai": {
+    "provider": "openai",
+    "model": "deepseek-flash",
+    "base_url": "https://api.deepseek.com/v1",
+    "api_key_env": "DEEPSEEK_API_KEY",
+    "languages": ["zh"],
+    "temperature": 0.3,
+    "max_tokens": 4096,
+    "throttle_sec": 0,
+    "analysis_concurrency": 4,
+    "enrichment_concurrency": 2
+  },
+  "processing": {
+    "profiles_dir": "profiles",
+    "default_profile": "tech-news",
+    "profile_settings": {
+      "tech-news": { "threshold": 6.0, "topic_dedup": true },
+      "tech-blog": { "threshold": 4.0, "topic_dedup": true },
+      "github-trending": { "threshold": 3.5, "topic_dedup": false }
+    }
+  },
+  "display": { "icon_style": "emoji" },
+  "email": {
+    "enabled": true,
+    "smtp_server": "smtp.qq.com",
+    "smtp_port": 465,
+    "imap_enabled": false,
+    "imap_server": "imap.qq.com",
+    "imap_port": 993,
+    "email_address": "you@qq.com",
+    "sender_name": "Horizon Daily",
+    "password_env": "EMAIL_PASSWORD",
+    "subscribe_keyword": "SUBSCRIBE",
+    "unsubscribe_keyword": "UNSUBSCRIBE"
+  },
+  "sources": {
+    "hackernews": {
+      "enabled": true,
+      "fetch_top_stories": 50,
+      "min_score": 100,
+      "category": "tech",
+      "profile": "tech-news"
+    },
+    "rss": [
+      {
+        "name": "Simon Willison",
+        "url": "https://simonwillison.net/atom/everything/",
+        "enabled": true,
+        "category": "ai-tools",
+        "profile": "tech-news"
+      },
+      {
+        "name": "Sean Goedecke",
+        "url": "https://www.seangoedecke.com/rss.xml",
+        "enabled": true,
+        "category": "software-engineering",
+        "profile": "tech-blog",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Lil'Log",
+        "url": "https://lilianweng.github.io/index.xml",
+        "enabled": true,
+        "category": "ml-research",
+        "profile": "tech-blog"
+      },
+      {
+        "name": "Sebastian Raschka",
+        "url": "https://magazine.sebastianraschka.com/feed",
+        "enabled": true,
+        "category": "ml-research",
+        "profile": "tech-blog"
+      },
+      {
+        "name": "Eugene Yan",
+        "url": "https://eugeneyan.com/rss/",
+        "enabled": true,
+        "category": "ml-engineering",
+        "profile": "tech-blog"
+      },
+      {
+        "name": "Latent Space",
+        "url": "https://www.latent.space/feed",
+        "enabled": true,
+        "category": "ai-engineering",
+        "profile": "tech-news"
+      },
+      {
+        "name": "Interconnects",
+        "url": "https://www.interconnects.ai/feed",
+        "enabled": true,
+        "category": "ai-research",
+        "profile": "tech-news"
+      },
+      {
+        "name": "One Useful Thing",
+        "url": "https://www.oneusefulthing.org/feed",
+        "enabled": true,
+        "category": "ai-usage",
+        "profile": "tech-news"
+      }
+    ],
+    "telegram": {
+      "enabled": false,
+      "channels": [
+        {
+          "channel": "zaihuapd",
+          "enabled": false,
+          "fetch_limit": 20,
+          "category": "ai-news",
+          "profile": "tech-news"
+        }
+      ]
+    },
+    "ossinsight": {
+      "enabled": true,
+      "period": "past_24_hours",
+      "languages": ["All", "Python"],
+      "keywords": [],
+      "min_stars": 50,
+      "max_items": 15,
+      "category": "oss-trending",
+      "profile": "tech-news"
+    },
+    "github_trending": {
+      "enabled": true,
+      "languages": [],
+      "window": "weekly",
+      "max_items": 12,
+      "min_stars": 1000,
+      "min_forks": 10,
+      "category": "github-trending",
+      "profile": "github-trending"
+    }
+  },
+  "collection": { "time_window_hours": 24 },
+  "digest": {
+    "max_items": 14,
+    "profile_order": ["tech-news", "tech-blog", "github-trending"],
+    "category_groups": {
+      "github-trending": {
+        "name": "GitHub 热门",
+        "limit": 8,
+        "categories": ["github-trending"]
+      }
+    },
+    "default_group": "other",
+    "default_group_limit": 6
+  },
+  "webhook": {
+    "enabled": false,
+    "url_env": "HORIZON_WEBHOOK_URL",
+    "delivery": "summary",
+    "overview_position": "first",
+    "platform": "generic",
+    "layout": "markdown",
+    "fallback_layout": "markdown",
+    "languages": null,
+    "request_body": null,
+    "headers": ""
+  },
+  "wechat": { "enabled": false, "languages": null, "chunk_size": 4000 }
+}
