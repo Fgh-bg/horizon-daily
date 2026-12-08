@@ -33,6 +33,8 @@
 >
 > **🤖 Let an AI install it:** drop this repo to any coding agent and say "follow `INSTALL-FOR-AI.md`".
 > [`INSTALL-FOR-AI.md`](INSTALL-FOR-AI.md) is the full runbook for the model (including the 4 traps that will bite), [`AGENTS.md`](AGENTS.md) is the 30-second entry, [`scripts/install.sh`](scripts/install.sh) handles env checks and deps.
+>
+> **Windows?** Fully supported natively — see [`INSTALL-WINDOWS.md`](INSTALL-WINDOWS.md) (`install.ps1` + Task Scheduler, no WSL needed).
 
 
 

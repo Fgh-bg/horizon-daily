@@ -23,7 +23,11 @@
 |---|---|
 | `INSTALL-FOR-AI.md` | **AI 安装手册（从这里开始）** |
 | `templates/config.example.json` | 脱敏的完整配置 |
-| `scripts/install.sh` | 一键装依赖 + 生成配置骨架 |
+| `scripts/install.sh` | 一键装依赖 + 生成配置骨架（macOS / Linux） |
+| `INSTALL-WINDOWS.md` | **Windows 用户的完整说明（原生，无需 WSL）** |
+| `scripts/install.ps1` | Windows 版安装器（对应 install.sh） |
+| `scripts/run-daily.ps1` | Windows 版每日运行脚本 |
+| `scripts/install-schtasks.ps1` | Windows 任务计划（对应 launchd） |
 | `scripts/install-launchd.sh` | macOS 定时任务（仅当宿主没有调度器时用） |
 | `src/scrapers/` | 各数据源抓取器 |
 | `profiles/` | 打分/富化的 prompt 配置 |

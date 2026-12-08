@@ -45,6 +45,8 @@ export PYTHONPATH="$PWD"
 
 ## 1. 环境检查
 
+> **Windows 用户**：别照下面的 bash 敲。直接看 [`INSTALL-WINDOWS.md`](INSTALL-WINDOWS.md)——PowerShell 版安装器、每日脚本、任务计划方案都在那儿，和这里是 1:1 对应的。
+
 ```bash
 git --version          # 任意现代版本
 uv --version           # 必需；没有就装：curl -LsSf https://astral.sh/uv/install.sh | sh
@@ -175,6 +177,13 @@ crontab -e
 launchctl kickstart -k gui/$(id -u)/top.horizon.daily
 sleep 30 && tail -20 logs/daily-$(date +%Y%m%d).log
 ```
+
+### 方案 C · Windows（原生，不需要 WSL）
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\install-schtasks.ps1 -RunNow
+```
+完整说明（含 PowerShell 5.1 的 BOM 坑、锁屏不跑的问题）见 [`INSTALL-WINDOWS.md`](INSTALL-WINDOWS.md)。
 
 ## 6. 验收清单
 
